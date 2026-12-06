@@ -75,7 +75,7 @@ $ make bstore-bridge     # bin/bstore-bridge
 $ make docker-build      # the image
 ```
 
-Go 1.27.2. The bridge pins bstore v0.34.1, bcommon v0.40.0 and go-sdk
+Go 1.27.2. The bridge pins bstore v0.40.0, bcommon v0.40.0 and go-sdk
 v1.7.8, all from the public Go module proxy.
 
 ## License
