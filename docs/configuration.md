@@ -32,7 +32,7 @@ None needs a node: on mainnet and testnet every chain key has a default.
 | `provider.mainnet` | `true` on mainnet (the fund address form and the defaults below); `false` for testnet and regtest |
 | `provider.chain` | the chain view (transactions, proofs, spends): `woc:main` or `woc:test` (WhatsOnChain, the default for the network), `asset:<url>` (a Teranode asset API), or a list such as `asset:<url>,woc:main`. `woc_key` and `woc_rate` are a WhatsOnChain API key and its requests a second (the free tier allows 3). A node is the better chain view: it removes WhatsOnChain's word that an output is unspent. The older key `provider.node` (a node's asset API URL) still works and means `asset:<url>`; set one of them |
 | `provider.settle` | default `arcade:main` or `arcade:test` (GorillaPool's public arcade); `arcade:<url>` (with `arcade_key`), `tcp:<host:port>`, or `rpc:<url>` (with `rpc_user`, `rpc_pass`) |
-| `provider.headers` | default `woc:main` or `woc:test`; `bhs:<url>` (with `headers_token`), `arcade:<url>`, `chaintracks:<url>`, or a bridge URL |
+| `provider.headers` | default `woc:main` or `woc:test`; `bhs:<url>` (with `headers_token`), `arcade:<url>`, `chaintracks:<url>`, `wallet:<url>`, or a bridge URL |
 
 A regtest chain you run has no public services: set `chain` (or `node`),
 `settle` and `headers`. `fund -blocks` and `rescan` read a node's blocks
