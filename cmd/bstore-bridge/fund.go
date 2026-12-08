@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/lightwebinc/bstore/chaincfg"
+	"github.com/lightwebinc/bcommon/chaincfg"
 )
 
 // fundedLine is one line for what an import took into the pool.
