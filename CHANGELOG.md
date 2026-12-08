@@ -5,6 +5,12 @@ until 1.0, a minor release may change the configuration.
 
 ## Unreleased
 
+## 0.9.11 - 2026-12-08
+
+### Changed
+
+- bcommon v0.46.1 (was v0.44.0).
+
 ## 0.9.10 - 2026-12-08
 
 ### Changed
