@@ -17,7 +17,7 @@ import (
 
 	"github.com/lightwebinc/bcommon/guard"
 
-	"github.com/lightwebinc/bstore/chaincfg"
+	"github.com/lightwebinc/bcommon/chaincfg"
 	"github.com/lightwebinc/bstore/provider"
 	"github.com/lightwebinc/bstore/storerec"
 )

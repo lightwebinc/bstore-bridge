@@ -5,6 +5,12 @@ until 1.0, a minor release may change the configuration.
 
 ## Unreleased
 
+### Changed
+
+- bstore v0.43.0 (was v0.42.0), bcommon v0.43.0 (was v0.42.0). The chain
+  configuration is read through bcommon's `chaincfg`, where the package now
+  lives. No setting changes.
+
 ## 0.9.9 - 2026-12-08
 
 ### Changed
