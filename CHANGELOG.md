@@ -5,9 +5,11 @@ until 1.0, a minor release may change the configuration.
 
 ## Unreleased
 
+## 0.9.9 - 2026-12-08
+
 ### Changed
 
-- bstore v0.40.0 (was v0.34.1).
+- bstore v0.42.0 (was v0.34.1), bcommon v0.42.0 (was v0.40.0).
 
 ## 0.9.8 - 2026-12-06
 
