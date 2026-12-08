@@ -415,7 +415,7 @@ func (p *proc) start(e *rig, health string) {
 		if err != nil {
 			return false
 		}
-		res.Body.Close()
+		_ = res.Body.Close()
 		return res.StatusCode == 200
 	})
 	e.t.Cleanup(func() { _ = cmd.Process.Kill() })
@@ -592,7 +592,7 @@ func readBridgeState(t *testing.T, data string) *bridgeState {
 	return &s
 }
 
-func countFiles(t *testing.T, dir string) int {
+func countFiles(_ *testing.T, dir string) int {
 	n := 0
 	_ = filepath.Walk(dir, func(_ string, info os.FileInfo, err error) error {
 		if err == nil && info.Mode().IsRegular() {
@@ -620,7 +620,7 @@ func (e *rig) ask(q map[string]string) []lookup.Output {
 	if err != nil {
 		return nil
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	raw, _ := io.ReadAll(res.Body)
 	var a lookup.Answer
 	if json.Unmarshal(raw, &a) != nil {
@@ -718,7 +718,7 @@ func (e *rig) startHostAt(refhost, node, module string, buckets, served []string
 		if err != nil {
 			return false
 		}
-		res.Body.Close()
+		_ = res.Body.Close()
 		return res.StatusCode == 200
 	})
 }
@@ -771,7 +771,7 @@ func (b *buyer) post(ctx context.Context, url string, body []byte, maxPay uint64
 	if err != nil {
 		e.fail("post %s: %v", url, err)
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	raw, _ := io.ReadAll(res.Body)
 	if tx := pu.Settle(); tx != nil {
 		_ = settler.Submit(ctx, tx)
@@ -813,7 +813,7 @@ func freePort(t *testing.T) int {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer ln.Close()
+	defer func() { _ = ln.Close() }()
 	return ln.Addr().(*net.TCPAddr).Port
 }
 

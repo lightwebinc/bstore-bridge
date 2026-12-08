@@ -399,8 +399,8 @@ func (b *Backend) Advertise(ctx context.Context, root [32]byte, until uint64) (*
 	}
 	if best != nil && rec.Owned {
 		minutes := (until - best.Ad.Expiry + 59) / 60
-		cap := b.icfg.paymentCap(rec.Length, minutes*60)
-		if err := b.budget(cap); err != nil {
+		payCap := b.icfg.paymentCap(rec.Length, minutes*60)
+		if err := b.budget(payCap); err != nil {
 			return nil, err
 		}
 		// A renewal re-signs the advertisement's metadata, CHIRP location
@@ -411,7 +411,7 @@ func (b *Backend) Advertise(ctx context.Context, root [32]byte, until uint64) (*
 			return nil, err
 		}
 		b.pending(rec, until, 0)
-		r, paid, err := b.inc.Renew(ctx, root, minutes, cap)
+		r, paid, err := b.inc.Renew(ctx, root, minutes, payCap)
 		b.paid(rec, paid)
 		// A 404 after payment is the regression's answer only from a
 		// build the description names as affected (run under "trust"):
@@ -449,8 +449,8 @@ func (b *Backend) Advertise(ctx context.Context, root [32]byte, until uint64) (*
 func (b *Backend) commit(ctx context.Context, root [32]byte, rec *rootRec, objs []object, until uint64) (*backend.Advert, error) {
 	now := uint64(b.now().Unix())
 	retention := until - min(now, until) + retentionSlack
-	cap := b.icfg.paymentCap(rec.Bytes, retention)
-	if err := b.budget(cap); err != nil {
+	payCap := b.icfg.paymentCap(rec.Bytes, retention)
+	if err := b.budget(payCap); err != nil {
 		return nil, err
 	}
 	build, _, err := b.commitGate(ctx, false)
@@ -471,7 +471,7 @@ func (b *Backend) commit(ctx context.Context, root [32]byte, rec *rootRec, objs 
 		}
 	}
 	b.pending(rec, until, 0)
-	c, paid, err := b.inc.Commit(ctx, s, root, cap)
+	c, paid, err := b.inc.Commit(ctx, s, root, payCap)
 	b.paid(rec, paid)
 	if err != nil {
 		if paid > 0 && uhrp.FailedAfterPayment(err) {
@@ -569,7 +569,7 @@ var ErrIncumbentBuild = errors.New("the incumbent's build has the CHIRP commit l
 
 // pending records a commit or renewal about to be, or just, made: its
 // expiry, and when; a later call pays nothing more while it is awaited.
-func (b *Backend) pending(rec *rootRec, until, paid uint64) {
+func (b *Backend) pending(rec *rootRec, until, _ uint64) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if rec.PendingAt == 0 || until > rec.PendingUntil {
@@ -589,7 +589,7 @@ func (b *Backend) clearPending(rec *rootRec) {
 }
 
 // paid counts a payment to the incumbent.
-func (b *Backend) paid(rec *rootRec, sats uint64) {
+func (b *Backend) paid(_ *rootRec, sats uint64) {
 	if sats == 0 {
 		return
 	}

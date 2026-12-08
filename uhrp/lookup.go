@@ -108,7 +108,7 @@ func (c *Client) ask(ctx context.Context, host string, q any) (*lookup.Answer, e
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	raw, err := io.ReadAll(io.LimitReader(res.Body, maxAnswer+1))
 	if err != nil {
 		return nil, err

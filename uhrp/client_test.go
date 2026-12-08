@@ -16,7 +16,7 @@ import (
 )
 
 // server serves one object of one root, answering Range as answer says.
-func server(t *testing.T, root, obj [32]byte, data []byte, answer func(w http.ResponseWriter, r *http.Request)) *Client {
+func server(t *testing.T, root, obj [32]byte, _ []byte, answer func(w http.ResponseWriter, r *http.Request)) *Client {
 	t.Helper()
 	path := "/inc/chirp/v1/" + chirp.Identifier(root) + "/objects/" + chirp.Identifier(obj)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -52,14 +52,14 @@ func TestFetchHoldsTheIncumbentToItsAnswer(t *testing.T) {
 	}
 
 	// Range ignored: the whole object, cut here, not honoured.
-	whole := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write(data) })
+	whole := server(t, root, obj, data, func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(data) })
 	r, err = whole.Fetch(ctx, root, obj, 100, 50, size, true)
 	if err != nil || r.Honoured || !bytes.Equal(r.Data, data[100:150]) {
 		t.Fatalf("range ignored: %v %+v", err, r)
 	}
 
 	// A 206 for another range, or the wrong number of bytes: not honoured.
-	other := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) {
+	other := server(t, root, obj, data, func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Range", fmt.Sprintf("bytes 0-49/%d", size))
 		w.WriteHeader(http.StatusPartialContent)
 		_, _ = w.Write(data[:50])
@@ -69,22 +69,22 @@ func TestFetchHoldsTheIncumbentToItsAnswer(t *testing.T) {
 	}
 
 	// A whole answer of another length is not the object.
-	short := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write(data[:10]) })
+	short := server(t, root, obj, data, func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(data[:10]) })
 	if _, err := short.Fetch(ctx, root, obj, 0, 5, size, false); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("short whole: %v", err)
 	}
 	// Bytes that are not the object's hash are not the object.
-	wrong := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) { _, _ = w.Write(bytes.ToUpper(data)) })
+	wrong := server(t, root, obj, data, func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(bytes.ToUpper(data)) })
 	if _, err := wrong.Get(ctx, root, obj, size); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("other bytes: %v", err)
 	}
 	// 404 and 410 are gone; a redirect is never followed.
-	gone := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusGone) })
+	gone := server(t, root, obj, data, func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusGone) })
 	if _, err := gone.Fetch(ctx, root, obj, 0, 5, size, true); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("gone: %v", err)
 	}
 	hits := 0
-	elsewhere := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits++; _, _ = w.Write(data) }))
+	elsewhere := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { hits++; _, _ = w.Write(data) }))
 	defer elsewhere.Close()
 	redirect := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, elsewhere.URL+"/x", http.StatusFound)
@@ -93,7 +93,7 @@ func TestFetchHoldsTheIncumbentToItsAnswer(t *testing.T) {
 		t.Fatalf("a redirect was followed: %v, %d hit(s)", err, hits)
 	}
 	// An answer past the object's bound is cut.
-	big := server(t, root, obj, data, func(w http.ResponseWriter, r *http.Request) {
+	big := server(t, root, obj, data, func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Length", fmt.Sprint(MaxObject+2<<20))
 		w.WriteHeader(http.StatusOK)
 	})

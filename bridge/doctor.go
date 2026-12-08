@@ -48,17 +48,17 @@ func Doctor(ctx context.Context, cfg *Config, ca string, w io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(w, "incumbent    %s\n", cfg.Incumbent.Identity)
-	fmt.Fprintf(w, "incumbent    %s: %s\n", cfg.Incumbent.URL, provider.Reach(ctx, hc, strings.TrimRight(cfg.Incumbent.URL, "/")+"/"))
-	fmt.Fprintf(w, "chirp commit %s\n", buildNote(ctx, hc, &cfg.Incumbent))
+	_, _ = fmt.Fprintf(w, "incumbent    %s\n", cfg.Incumbent.Identity)
+	_, _ = fmt.Fprintf(w, "incumbent    %s: %s\n", cfg.Incumbent.URL, provider.Reach(ctx, hc, strings.TrimRight(cfg.Incumbent.URL, "/")+"/"))
+	_, _ = fmt.Fprintf(w, "chirp commit %s\n", buildNote(ctx, hc, &cfg.Incumbent))
 	for _, l := range cfg.Incumbent.Lookup {
-		fmt.Fprintf(w, "ls_uhrp      %s: %s\n", l, provider.Reach(ctx, hc, strings.TrimRight(l, "/")+"/"))
+		_, _ = fmt.Fprintf(w, "ls_uhrp      %s: %s\n", l, provider.Reach(ctx, hc, strings.TrimRight(l, "/")+"/"))
 	}
 	rems, err := ReadRemittances(cfg.Provider.Data)
 	if err != nil {
-		fmt.Fprintf(w, "forwarded    %v\n", err)
+		_, _ = fmt.Fprintf(w, "forwarded    %v\n", err)
 	} else {
-		fmt.Fprintf(w, "forwarded    %d settlement(s) for the incumbent (bstore-bridge payouts)\n", len(rems))
+		_, _ = fmt.Fprintf(w, "forwarded    %d settlement(s) for the incumbent (bstore-bridge payouts)\n", len(rems))
 	}
 	return nil
 }
