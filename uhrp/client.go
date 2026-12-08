@@ -181,7 +181,7 @@ func (c *Client) do(ctx context.Context, method, u string, headers map[string]st
 		}
 		return out, err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	if res.Header.Get("x-bsv-auth-identity-key") != hex.EncodeToString(c.Identity) {
 		c.broken = true
 		return out, ErrUnauthenticated
@@ -423,7 +423,7 @@ func (c *Client) Fetch(ctx context.Context, root, obj [32]byte, offset, length, 
 	if err != nil {
 		return nil, err
 	}
-	defer res.Body.Close()
+	defer func() { _ = res.Body.Close() }()
 	switch res.StatusCode {
 	case http.StatusNotFound, http.StatusGone:
 		return nil, ErrNotFound
@@ -482,7 +482,7 @@ func (c *Client) Head(ctx context.Context, root, obj [32]byte) (uint64, error) {
 	if err != nil {
 		return 0, err
 	}
-	res.Body.Close()
+	_ = res.Body.Close()
 	switch res.StatusCode {
 	case http.StatusOK:
 		if res.ContentLength < 0 {
@@ -523,7 +523,7 @@ func (t limitTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 		return nil, err
 	}
 	if res.ContentLength > t.max {
-		res.Body.Close()
+		_ = res.Body.Close()
 		return nil, fmt.Errorf("uhrp: an answer of %d bytes, over %d", res.ContentLength, t.max)
 	}
 	res.Body = struct {

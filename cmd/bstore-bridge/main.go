@@ -90,6 +90,7 @@ configuration, operating and the limits.`
 
 func run(args []string) error {
 	if len(args) == 0 {
+		//nolint:staticcheck // ST1005: the usage text is printed as it is; its closing period is part of the text
 		return usageError{errors.New(usage)}
 	}
 	switch args[0] {
