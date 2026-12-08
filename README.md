@@ -66,6 +66,7 @@ older `node` key) is the better chain view.
 | Know the market's bounds, costs and known limits | bstore's [docs/limits.md](https://github.com/lightwebinc/bstore/blob/main/docs/limits.md) |
 | Learn the market by role (the bridge operator's section among them) | bstore's [docs/user-guide.md](https://github.com/lightwebinc/bstore/blob/main/docs/user-guide.md) |
 | The contract the bridge implements | bstore's [docs/spec.md](https://github.com/lightwebinc/bstore/blob/main/docs/spec.md), section 17 |
+| See what changed, release by release | [CHANGELOG.md](CHANGELOG.md) |
 
 ## Building
 
