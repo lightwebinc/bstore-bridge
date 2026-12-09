@@ -5,6 +5,13 @@ until 1.0, a minor release may change the configuration.
 
 ## Unreleased
 
+## 0.9.12 - 2026-12-09
+
+### Changed
+
+- bstore v0.47.0 (was v0.45.0), bcommon v0.50.0 (was v0.46.1). No change to
+  the bridge's routes or configuration.
+
 ## 0.9.11 - 2026-12-08
 
 ### Changed
