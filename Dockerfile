@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
 # The bridge, a static binary on a distroless nonroot base:
 #
@@ -18,7 +17,7 @@
 # The incumbent's key never belongs in this image or its volume: `claim`
 # is run where that key is.
 
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
+FROM --platform=$BUILDPLATFORM ghcr.io/lightwebinc/mirror/golang:1.27-alpine@sha256:cb67d552492e97d53bd3b48dd97f8dcb7c18db39fcc5d946c2e8e6524bc31253 AS builder
 RUN apk add --no-cache git ca-certificates
 WORKDIR /src
 ENV GOWORK=off
