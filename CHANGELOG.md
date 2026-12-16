@@ -5,6 +5,14 @@ until 1.0, a minor release may change the configuration.
 
 ## Unreleased
 
+### Fixed
+
+- An image built for arm64 carried amd64 binaries (the published
+  image is amd64 only). The builder stage set defaults on `TARGETOS`
+  and `TARGETARCH`, which replace the platform BuildKit passes. The
+  arguments are now declared without a value, and the build fails if
+  a binary's architecture is not its platform's.
+
 ## 0.9.12 - 2026-12-09
 
 ### Changed
