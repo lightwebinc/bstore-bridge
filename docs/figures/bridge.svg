@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">bstore-bridge: an existing UHRP host joins the bstore market</title>
+  <desc id="d">A writer's pieces and entry reach bstore-bridge, which checks each closure as a bstore provider does and uploads it to an existing UHRP host through that host's own upload sessions. The bridge publishes the host's own advertisement to the bucket's overlay hosts and answers challenges and renewals, while the buyer fetches the sampled bytes from the host itself. Bounties pay the host's key and its operator claims them.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- writer -->
+  <rect class="box" x="24" y="157" width="140" height="86" rx="12"/>
+  <text class="h" x="40" y="187">Writer</text>
+  <text class="s" x="40" y="207">bstore put: pieces</text>
+  <text class="s" x="40" y="224">and a signed entry</text>
+  <path class="line" d="M164 200H196" marker-end="url(#a)"/>
+
+  <!-- bridge -->
+  <rect class="key" x="200" y="145" width="220" height="110" rx="12"/>
+  <text class="w" x="216" y="176">bstore-bridge</text>
+  <text class="wb" x="216" y="199">a bstore provider in front:</text>
+  <text class="wb" x="216" y="216">checks each closure, hands</text>
+  <text class="wb" x="216" y="233">it over, keeps only hashes</text>
+
+  <!-- to the incumbent and to the hosts -->
+  <path class="line" d="M420 170H460V96H500" marker-end="url(#a)"/>
+  <text class="lab" x="448" y="122" text-anchor="end">upload session, renewal</text>
+  <path class="line" d="M420 230H460V304H500" marker-end="url(#a)"/>
+  <text class="lab" x="448" y="286" text-anchor="end">the host's advertisement</text>
+
+  <rect class="box" x="504" y="40" width="200" height="112" rx="12"/>
+  <text class="h" x="520" y="68">Existing UHRP host</text>
+  <text class="s" x="520" y="92">runs unchanged,</text>
+  <text class="s" x="520" y="109">keeps the bytes,</text>
+  <text class="s" x="520" y="126">advertises them itself</text>
+
+  <rect class="box" x="504" y="248" width="200" height="112" rx="12"/>
+  <text class="h" x="520" y="276">Overlay hosts</text>
+  <text class="s" x="520" y="300">keep the bucket's</text>
+  <text class="s" x="520" y="317">records, this</text>
+  <text class="s" x="520" y="334">advertisement among them</text>
+
+  <!-- buyer -->
+  <rect class="box" x="770" y="150" width="170" height="100" rx="12"/>
+  <text class="h" x="786" y="180">Buyer</text>
+  <text class="s" x="786" y="202">a writer's race or</text>
+  <text class="s" x="786" y="219">a reader, checking</text>
+  <text class="s" x="786" y="236">sampled bytes</text>
+  <path class="line" d="M770 200H424" marker-end="url(#a)"/>
+  <text class="lab" x="540" y="192">challenge, renewal</text>
+  <path class="line" d="M704 96H855V146" marker-end="url(#a)"/>
+  <text class="lab" x="720" y="86">sampled bytes</text>
+
+  <!-- operator -->
+  <rect class="box" x="24" y="296" width="250" height="70" rx="12"/>
+  <text class="h" x="40" y="324">Host's operator</text>
+  <text class="s" x="40" y="346">claims the bounties paid to its key</text>
+  <path class="line" d="M250 255V292" marker-end="url(#a)"/>
+  <text class="lab" x="240" y="280" text-anchor="end">remittances</text>
+
+  <text class="lab" x="24" y="390">Bounties pay the existing host's key. The bridge earns challenge fees and renewal margins, and imports none of the host's code.</text>
+</svg>
