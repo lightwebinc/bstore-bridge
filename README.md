@@ -26,6 +26,8 @@ passes renewals through to the incumbent's `/renew`. Bounties pay the
 incumbent's key; the bridge earns challenge fees and renewal margins. It
 speaks the incumbent's HTTP interfaces and imports none of its code.
 
+![bstore-bridge takes a writer's pieces, hands them to an existing UHRP host, publishes that host's advertisement and answers challenges for it](docs/figures/bridge.svg)
+
 ## Install
 
 ```console
